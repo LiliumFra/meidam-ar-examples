@@ -1,0 +1,6 @@
+/php/vendor/
+/php/composer.lock
+/php/.phpunit.cache/
+/js/node_modules/
+/js/package-lock.json
+/js/.meidam-ar/

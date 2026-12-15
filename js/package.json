@@ -1,0 +1,22 @@
+{
+  "name": "@protocolo-mascotas-argentina/meidam-ar-examples",
+  "private": true,
+  "description": "Ejemplos de código no normativos para implementar MEIDAM-AR y MEIDAM-AR Intercambio. Traducciones de los ejemplos PHP.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "meidam": {
+    "repository": "https://github.com/protocolo-mascotas-argentina/MEIDAM-AR.git",
+    "tag": "v0.3.0"
+  },
+  "scripts": {
+    "spec": "node scripts/fetch-spec.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}
