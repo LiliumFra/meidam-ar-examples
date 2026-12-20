@@ -16,6 +16,13 @@ Ejemplos de código para implementar [MEIDAM-AR](https://github.com/protocolo-ma
 | Ejemplo | Versión | Cláusula | PHP | JS |
 |---|---|---|---|---|
 | Redondear coordenadas antes de compartir | Intercambio 0.3.0 | `obligations[3]` | [RoundCoordinates](php/src/Exchange/V0_3_0/RoundCoordinates.php) | — |
+| Interpretar descubrimiento y seguimiento desde el origen | Intercambio 0.3.0 | `discovery`, `GET /cases/{id}`, `obligations[5]` | [TrackSharedCase](php/src/Exchange/V0_3_0/TrackSharedCase.php) | [track-shared-case](js/src/exchange/0.3.0/track-shared-case.mjs) |
+
+### Descubrimiento y seguimiento desde el origen
+
+El ejemplo recibe una ficha ya leída del host conocido en `/.well-known/meidam.json` y comprueba el editor y la compatibilidad de ambas versiones. No busca otras plataformas, no hace solicitudes, no solicita claves ni autoriza escritura. El directorio federado queda fuera de 0.3.0 y no se implementa acá.
+
+Para seguir una copia, el ejemplo distingue un caso activo o cerrado en una respuesta válida de `GET /cases/{id}`, un retiro (`410`) y un caso no encontrado (`404`). `withdrawn` indica que la copia debe borrarse dentro de 24 horas; el ejemplo no programa ni ejecuta la eliminación. Una falla de red, un límite de solicitudes o falta de respuesta no cambian el estado del caso de origen. `closed` no significa necesariamente `R` (reunido): conserva el estado original para informar el motivo.
 
 ## Cómo se usa la especificación
 
