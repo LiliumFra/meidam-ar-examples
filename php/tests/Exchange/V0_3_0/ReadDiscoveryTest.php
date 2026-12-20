@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace MeidamAr\Examples\Tests\Exchange\V0_3_0;
 
-use MeidamAr\Examples\Exchange\V0_3_0\TrackSharedCase;
+use MeidamAr\Examples\Exchange\V0_3_0\ReadDiscovery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-final class TrackSharedCaseTest extends TestCase
+final class ReadDiscoveryTest extends TestCase
 {
     /** @return iterable<string, array{array<string, mixed>, string}> */
     public static function discoveryCases(): iterable
@@ -31,31 +31,7 @@ final class TrackSharedCaseTest extends TestCase
             'protocol_versions' => ['0.2.0', '0.3.0'],
             'meidam_versions' => ['0.3.0'],
         ];
-        self::assertSame($expected, TrackSharedCase::readDiscovery('origen.example', array_replace($fixture, $changes)));
+        self::assertSame($expected, ReadDiscovery::readDiscovery('origen.example', array_replace($fixture, $changes)));
     }
 
-    /** @return iterable<array{int, ?string, string}> */
-    public static function caseReads(): iterable
-    {
-        yield [200, 'A', 'active'];
-        yield [200, 'T', 'closed'];
-        yield [200, 'D', 'closed'];
-        yield [200, 'R', 'closed'];
-        yield [200, 'E', 'closed'];
-        yield [200, 'I', 'closed'];
-        yield [200, 'U', 'closed'];
-        yield [200, null, 'undetermined'];
-        yield [200, 'unknown', 'undetermined'];
-        yield [410, null, 'withdrawn'];
-        yield [404, null, 'not_found'];
-        yield [403, 'R', 'undetermined'];
-        yield [429, null, 'undetermined'];
-        yield [503, 'R', 'undetermined'];
-    }
-
-    #[DataProvider('caseReads')]
-    public function test_case_read(int $httpStatus, ?string $caseStatus, string $expected): void
-    {
-        self::assertSame($expected, TrackSharedCase::classifyRead($httpStatus, $caseStatus));
-    }
 }

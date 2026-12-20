@@ -16,13 +16,11 @@ Ejemplos de código para implementar [MEIDAM-AR](https://github.com/protocolo-ma
 | Ejemplo | Versión | Cláusula | PHP | JS |
 |---|---|---|---|---|
 | Redondear coordenadas antes de compartir | Intercambio 0.3.0 | `obligations[3]` | [RoundCoordinates](php/src/Exchange/V0_3_0/RoundCoordinates.php) | — |
-| Interpretar descubrimiento y seguimiento desde el origen | Intercambio 0.3.0 | `discovery`, `GET /cases/{id}`, `obligations[5]` | [TrackSharedCase](php/src/Exchange/V0_3_0/TrackSharedCase.php) | [track-shared-case](js/src/exchange/0.3.0/track-shared-case.mjs) |
+| Leer la ficha de descubrimiento de un origen conocido | Intercambio 0.3.0 | [`discovery`](https://github.com/protocolo-mascotas-argentina/MEIDAM-AR/blob/v0.3.0/exchange/0.3.0.json) | [ReadDiscovery](php/src/Exchange/V0_3_0/ReadDiscovery.php) | [read-discovery](js/src/exchange/0.3.0/read-discovery.mjs) |
 
-### Descubrimiento y seguimiento desde el origen
+### Descubrimiento de un origen conocido
 
-El ejemplo recibe una ficha ya leída del host conocido en `/.well-known/meidam.json` y comprueba el editor y la compatibilidad de ambas versiones. No busca otras plataformas, no hace solicitudes, no solicita claves ni autoriza escritura. El directorio federado queda fuera de 0.3.0 y no se implementa acá.
-
-Para seguir una copia, el ejemplo distingue un caso activo o cerrado en una respuesta válida de `GET /cases/{id}`, un retiro (`410`) y un caso no encontrado (`404`). `withdrawn` indica que la copia debe borrarse dentro de 24 horas; el ejemplo no programa ni ejecuta la eliminación. Una falla de red, un límite de solicitudes o falta de respuesta no cambian el estado del caso de origen. `closed` no significa necesariamente `R` (reunido): conserva el estado original para informar el motivo.
+El ejemplo recibe una ficha ya decodificada de `/.well-known/meidam.json` y el dominio del que se obtuvo. Comprueba que el dominio coincide con `publisher` y que tanto `protocol_versions` como `meidam_versions` incluyen `0.3.0`. Solo comprueba identidad declarada y compatibilidad de versiones: no busca plataformas, no hace solicitudes, no valida el documento completo ni concede permisos.
 
 ## Cómo se usa la especificación
 
